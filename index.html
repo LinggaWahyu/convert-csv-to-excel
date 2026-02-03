@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV to Excel Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 CSV to Excel Converter</h1>
+            <p>Konversi file CSV Anda menjadi Excel dengan format yang rapi</p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-area" id="uploadArea">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <h3>Drop CSV file di sini</h3>
+                <p>atau</p>
+                <label for="fileInput" class="btn-upload">Pilih File</label>
+                <input type="file" id="fileInput" accept=".csv" hidden>
+                <span class="file-info">File yang didukung: .csv</span>
+            </div>
+        </div>
+
+        <div class="preview-section" id="previewSection" style="display: none;">
+            <h2>Preview Data</h2>
+            <div class="table-wrapper">
+                <table id="previewTable"></table>
+            </div>
+            
+            <div class="options">
+                <h3>Opsi Format Excel</h3>
+                <div class="option-group">
+                    <label>
+                        <input type="checkbox" id="autoWidth" checked>
+                        Auto width kolom
+                    </label>
+                    <label>
+                        <input type="checkbox" id="headerBold" checked>
+                        Header bold
+                    </label>
+                    <label>
+                        <input type="checkbox" id="headerColor" checked>
+                        Header dengan warna background
+                    </label>
+                    <label>
+                        <input type="checkbox" id="tableBorder" checked>
+                        Tambahkan border tabel
+                    </label>
+                    <label>
+                        <input type="checkbox" id="freezeHeader" checked>
+                        Freeze header row
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-convert" id="convertBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Excel
+            </button>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ Informasi</h3>
+            <ul>
+                <li>Upload file CSV Anda</li>
+                <li>Preview data akan ditampilkan secara otomatis</li>
+                <li>Pilih opsi format yang diinginkan</li>
+                <li>Klik tombol "Download Excel" untuk mengunduh</li>
+                <li>File Excel akan terformat rapi dengan header yang jelas</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
